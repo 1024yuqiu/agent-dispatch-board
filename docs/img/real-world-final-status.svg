@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 280' width='760' height='280' role='img' aria-label='Tasks per agent by last status seen (9 weeks)'>
+<rect width='760' height='280' fill='#ffffff'/>
+<text x='16' y='24' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='15' font-weight='600' fill='#1c2030'>Tasks per agent by last status seen (9 weeks)</text>
+<text x='80' y='65' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent A</text>
+<rect x='90.0' y='50' width='565.6' height='20' fill='#16a34a'><title>final_done: 950</title></rect>
+<rect x='655.6' y='50' width='1.8' height='20' fill='#dc2626'><title>final_failed: 3</title></rect>
+<rect x='657.4' y='50' width='0.6' height='20' fill='#d97706'><title>final_blocked: 1</title></rect>
+<rect x='658.0' y='50' width='1.2' height='20' fill='#2563eb'><title>final_running: 2</title></rect>
+<rect x='659.2' y='50' width='20.8' height='20' fill='#94a3b8'><title>final_None: 35</title></rect>
+<text x='686.0' y='65' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>991</text>
+<text x='80' y='95' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent B</text>
+<rect x='90.0' y='80' width='93.5' height='20' fill='#16a34a'><title>final_done: 157</title></rect>
+<rect x='183.5' y='80' width='0.6' height='20' fill='#dc2626'><title>final_failed: 1</title></rect>
+<rect x='184.1' y='80' width='0.6' height='20' fill='#2563eb'><title>final_running: 1</title></rect>
+<rect x='184.7' y='80' width='6.0' height='20' fill='#94a3b8'><title>final_None: 10</title></rect>
+<text x='196.6' y='95' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>169</text>
+<text x='80' y='125' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent C</text>
+<rect x='90.0' y='110' width='138.7' height='20' fill='#16a34a'><title>final_done: 233</title></rect>
+<rect x='228.7' y='110' width='1.8' height='20' fill='#94a3b8'><title>final_None: 3</title></rect>
+<text x='236.5' y='125' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>236</text>
+<text x='80' y='155' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent D</text>
+<rect x='90.0' y='140' width='69.1' height='20' fill='#16a34a'><title>final_done: 116</title></rect>
+<rect x='159.1' y='140' width='3.0' height='20' fill='#94a3b8'><title>final_None: 5</title></rect>
+<text x='168.0' y='155' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>121</text>
+<text x='80' y='185' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent E</text>
+<rect x='90.0' y='170' width='88.7' height='20' fill='#16a34a'><title>final_done: 149</title></rect>
+<rect x='178.7' y='170' width='3.6' height='20' fill='#94a3b8'><title>final_None: 6</title></rect>
+<text x='188.3' y='185' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>155</text>
+<text x='80' y='215' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent F</text>
+<rect x='90.0' y='200' width='131.0' height='20' fill='#16a34a'><title>final_done: 220</title></rect>
+<rect x='221.0' y='200' width='2.4' height='20' fill='#dc2626'><title>final_failed: 4</title></rect>
+<rect x='223.4' y='200' width='7.1' height='20' fill='#94a3b8'><title>final_None: 12</title></rect>
+<text x='236.5' y='215' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>236</text>
+<rect x='90' y='257' width='10' height='10' rx='2' fill='#16a34a'/>
+<text x='104' y='266' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>done</text>
+<rect x='150' y='257' width='10' height='10' rx='2' fill='#dc2626'/>
+<text x='164' y='266' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>failed</text>
+<rect x='224' y='257' width='10' height='10' rx='2' fill='#d97706'/>
+<text x='238' y='266' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>blocked</text>
+<rect x='305' y='257' width='10' height='10' rx='2' fill='#2563eb'/>
+<text x='319' y='266' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>running</text>
+<rect x='386' y='257' width='10' height='10' rx='2' fill='#94a3b8'/>
+<text x='400' y='266' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>no status event</text>
+</svg>

@@ -1,0 +1,132 @@
+{
+ "period": "9 consecutive weeks",
+ "agents": {
+  "A": {
+   "blocked_events": 54,
+   "claim_reject": 1,
+   "expire": 10,
+   "fence_reject": 20,
+   "final_None": 35,
+   "final_blocked": 1,
+   "final_done": 950,
+   "final_failed": 3,
+   "final_running": 2,
+   "median_min_to_done": 7.8,
+   "n_timed": 813,
+   "p90_min_to_done": 116.9,
+   "reopened": 25,
+   "tasks": 991
+  },
+  "B": {
+   "blocked_events": 5,
+   "final_None": 10,
+   "final_done": 157,
+   "final_failed": 1,
+   "final_running": 1,
+   "median_min_to_done": 20.7,
+   "n_timed": 116,
+   "p90_min_to_done": 196.2,
+   "reopened": 10,
+   "tasks": 169
+  },
+  "C": {
+   "blocked_events": 2,
+   "final_None": 3,
+   "final_done": 233,
+   "median_min_to_done": 1.3,
+   "n_timed": 164,
+   "p90_min_to_done": 4.5,
+   "tasks": 236
+  },
+  "D": {
+   "blocked_events": 2,
+   "expire": 2,
+   "final_None": 5,
+   "final_done": 116,
+   "median_min_to_done": 28.8,
+   "n_timed": 78,
+   "p90_min_to_done": 1620.0,
+   "reopened": 1,
+   "tasks": 121
+  },
+  "E": {
+   "blocked_events": 2,
+   "final_None": 6,
+   "final_done": 149,
+   "median_min_to_done": 103.3,
+   "n_timed": 119,
+   "p90_min_to_done": 6720.3,
+   "reopened": 5,
+   "tasks": 155
+  },
+  "F": {
+   "blocked_events": 9,
+   "claim_reject": 5,
+   "expire": 2,
+   "fence_reject": 27,
+   "final_None": 12,
+   "final_done": 220,
+   "final_failed": 4,
+   "force": 1,
+   "median_min_to_done": 13.1,
+   "n_timed": 133,
+   "p90_min_to_done": 377.5,
+   "reopened": 11,
+   "tasks": 236
+  }
+ },
+ "weekly_created": [
+  [
+   "week 1",
+   126
+  ],
+  [
+   "week 2",
+   229
+  ],
+  [
+   "week 3",
+   367
+  ],
+  [
+   "week 4",
+   192
+  ],
+  [
+   "week 5",
+   207
+  ],
+  [
+   "week 6",
+   232
+  ],
+  [
+   "week 7",
+   231
+  ],
+  [
+   "week 8",
+   184
+  ],
+  [
+   "week 9",
+   140
+  ]
+ ],
+ "event_totals": {
+  "artifact": 60,
+  "claim": 96,
+  "claim_reject": 6,
+  "claimed": 271,
+  "created": 1900,
+  "expire": 14,
+  "fence_reject": 47,
+  "force": 1,
+  "note": 15308,
+  "progress": 73,
+  "release": 63,
+  "renew": 10,
+  "snapshot": 7,
+  "status": 2095
+ }
+}

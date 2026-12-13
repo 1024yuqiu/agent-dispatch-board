@@ -1,0 +1,50 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 350' width='760' height='350' role='img' aria-label='Minutes from creation to done (log scale, wall clock)'>
+<rect width='760' height='350' fill='#ffffff'/>
+<text x='16' y='24' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='15' font-weight='600' fill='#1c2030'>Minutes from creation to done (log scale, wall clock)</text>
+<line x1='90.0' x2='90.0' y1='44' y2='314' stroke='#e3e6ef'/>
+<text x='90.0' y='328' text-anchor='middle' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#687089'>1 min</text>
+<line x1='235.0' x2='235.0' y1='44' y2='314' stroke='#e3e6ef'/>
+<text x='235.0' y='328' text-anchor='middle' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#687089'>10 min</text>
+<line x1='347.8' x2='347.8' y1='44' y2='314' stroke='#e3e6ef'/>
+<text x='347.8' y='328' text-anchor='middle' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#687089'>1 h</text>
+<line x1='492.8' x2='492.8' y1='44' y2='314' stroke='#e3e6ef'/>
+<text x='492.8' y='328' text-anchor='middle' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#687089'>10 h</text>
+<line x1='548.0' x2='548.0' y1='44' y2='314' stroke='#e3e6ef'/>
+<text x='548.0' y='328' text-anchor='middle' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#687089'>1 day</text>
+<line x1='670.0' x2='670.0' y1='44' y2='314' stroke='#e3e6ef'/>
+<text x='670.0' y='328' text-anchor='middle' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#687089'>~1 week</text>
+<text x='80' y='67' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent A</text>
+<rect x='90' y='50' width='129.4' height='11' rx='2' fill='#06b6d4'/>
+<text x='224.4' y='60' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>7.8 min</text>
+<rect x='90' y='63' width='299.8' height='11' rx='2' fill='#a855f7'/>
+<text x='394.8' y='73' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>116.9 min</text>
+<text x='80' y='107' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent B</text>
+<rect x='90' y='90' width='190.8' height='11' rx='2' fill='#06b6d4'/>
+<text x='285.8' y='100' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>20.7 min</text>
+<rect x='90' y='103' width='332.4' height='11' rx='2' fill='#a855f7'/>
+<text x='427.4' y='113' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>196.2 min</text>
+<text x='80' y='147' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent C</text>
+<rect x='90' y='130' width='16.5' height='11' rx='2' fill='#06b6d4'/>
+<text x='111.5' y='140' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>1.3 min</text>
+<rect x='90' y='143' width='94.7' height='11' rx='2' fill='#a855f7'/>
+<text x='189.7' y='153' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>4.5 min</text>
+<text x='80' y='187' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent D</text>
+<rect x='90' y='170' width='211.6' height='11' rx='2' fill='#06b6d4'/>
+<text x='306.6' y='180' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>28.8 min</text>
+<rect x='90' y='183' width='465.4' height='11' rx='2' fill='#a855f7'/>
+<text x='560.4' y='193' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>1620 min</text>
+<text x='80' y='227' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent E</text>
+<rect x='90' y='210' width='292.0' height='11' rx='2' fill='#06b6d4'/>
+<text x='387.0' y='220' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>103.3 min</text>
+<rect x='90' y='223' width='555.0' height='11' rx='2' fill='#a855f7'/>
+<text x='650.0' y='233' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>6720.3 min</text>
+<text x='80' y='267' text-anchor='end' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#1c2030'>Agent F</text>
+<rect x='90' y='250' width='162.0' height='11' rx='2' fill='#06b6d4'/>
+<text x='257.0' y='260' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>13.1 min</text>
+<rect x='90' y='263' width='373.7' height='11' rx='2' fill='#a855f7'/>
+<text x='468.7' y='273' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>377.5 min</text>
+<rect x='90' y='337' width='10' height='10' rx='2' fill='#06b6d4'/>
+<text x='104' y='346' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>median</text>
+<rect x='164' y='337' width='10' height='10' rx='2' fill='#a855f7'/>
+<text x='178' y='346' font-family='system-ui, -apple-system, Segoe UI, Roboto, sans-serif' font-size='12' fill='#475069'>p90</text>
+</svg>

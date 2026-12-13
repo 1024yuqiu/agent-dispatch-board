@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "title": "Implement slugify in fixture/slug.py",
+      "body": "Implement slugify(text) in fixture/slug.py.\n\nRules:\n- lowercase\n- every run of characters that are not ASCII letters or digits becomes a single '-'\n- no leading or trailing '-'\n- an input without letters or digits returns ''\n\nDo not change any other file. Report done with a one-line summary of what you changed.",
+      "check": "python -m unittest checks.test_slug",
+      "labels": ["fixture"]
+    },
+    {
+      "title": "Fix parse_duration in fixture/duration.py",
+      "body": "parse_duration('1h30m') returns the wrong number of seconds. Fix it so that it accepts any combination of <n>h, <n>m and <n>s in that order (for example '2h', '45m', '1h5s', '90s') and returns the total in seconds. Anything else must raise ValueError.\n\nDo not change any other file.",
+      "check": "python -m unittest checks.test_duration",
+      "labels": ["fixture"]
+    },
+    {
+      "title": "Add a --json flag to fixture/wc.py",
+      "body": "fixture/wc.py prints 'lines words chars' for a file. Add a --json flag that prints {\"lines\": n, \"words\": n, \"chars\": n} instead (exactly these keys). Without the flag the output must not change.\n\nDo not change any other file.",
+      "check": "python -m unittest checks.test_wc",
+      "labels": ["fixture"]
+    }
+  ]
+}

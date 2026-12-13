@@ -1,0 +1,39 @@
+# docker compose --profile demo up --build -> demo board on http://localhost:8765 (fake demo tokens)
+# docker compose --profile prod up --build -> real board on http://localhost:8766; put hashed
+#                                             tokens in ./tokens.json first
+#                                             (create entries with: uv run dispatch token new --agent NAME)
+# Each service has its own profile, so starting one never starts the other.
+services:
+  demo:
+    profiles: ["demo"]
+    build: .
+    # Inside the container the server must listen on all interfaces; the port is published on
+    # the host's loopback only, so the public demo tokens stay local.
+    command:
+      ["dispatch", "serve", "--demo", "--allow-remote-demo", "--host", "0.0.0.0", "--db", "/data/demo.db", "--reset"]
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - demo-data:/data
+
+  board:
+    profiles: ["prod"]
+    build: .
+    environment:
+      DISPATCH_TOKENS_FILE: /run/secrets/dispatch_tokens
+      DISPATCH_EXPIRY_POLICY: requeue
+    ports:
+      - "127.0.0.1:8766:8765"
+    volumes:
+      - board-data:/data
+    secrets:
+      - dispatch_tokens
+    restart: unless-stopped
+
+secrets:
+  dispatch_tokens:
+    file: ./tokens.json
+
+volumes:
+  demo-data:
+  board-data:

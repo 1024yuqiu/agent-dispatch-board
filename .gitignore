@@ -1,0 +1,36 @@
+# project-local tooling and caches
+.tools/
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# build notes that are not part of the project
+REPORT*.md
+
+# runtime data
+.dispatch/
+*.db
+*.db-wal
+*.db-shm
+*.pid
+*.log
+
+# local secrets and browser test output
+tokens.json
+screenshots/
+
+# experiment outputs that hold tokens or raw logs (publish only the public/ folder)
+private/
+mcp.json
