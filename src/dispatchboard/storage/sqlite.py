@@ -162,7 +162,10 @@ def _sidecars_belong(path: Path) -> bool:
         if not shm.is_file():
             return False
         if shm.stat().st_size:
-            with shm.open("rb") as fh:
+            # Unbuffered: a buffered read fetches the first 8 KiB, and on Windows SQLite holds
+            # mandatory byte-range locks on bytes 120-128 of the -shm file while another
+            # connection writes, so that read fails with a permission error.
+            with shm.open("rb", buffering=0) as fh:
                 head = fh.read(4)
             if _SHM_VERSION not in (
                 int.from_bytes(head, "little"),
@@ -650,7 +653,13 @@ class SqliteRepository:
                 )
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         if migrate:
-            self.migrate()
+            try:
+                self.migrate()
+            except BaseException:
+                # the caller never gets this object, so nobody else could close the connection
+                # (and Windows refuses to move or delete a file that is still open)
+                self.close()
+                raise
 
     # -- connections -------------------------------------------------------------------------
 
@@ -661,17 +670,20 @@ class SqliteRepository:
             isolation_level=None,  # we issue BEGIN IMMEDIATE / COMMIT ourselves
             check_same_thread=False,
         )
-        conn.row_factory = sqlite3.Row
-        conn.execute(f"PRAGMA busy_timeout = {BUSY_TIMEOUT_MS}")
-        conn.execute("PRAGMA foreign_keys = ON")
-        # REPLACE conflict resolution only fires delete triggers with recursive triggers on.
-        conn.execute("PRAGMA recursive_triggers = ON")
-        if conn.execute("PRAGMA recursive_triggers").fetchone()[0] != 1:  # pragma: no cover
-            conn.close()
-            raise RuntimeError("SQLite refused to enable recursive_triggers")
-        if not self._memory:
-            conn.execute("PRAGMA journal_mode = WAL")
-            conn.execute("PRAGMA synchronous = NORMAL")
+        try:
+            conn.row_factory = sqlite3.Row
+            conn.execute(f"PRAGMA busy_timeout = {BUSY_TIMEOUT_MS}")
+            conn.execute("PRAGMA foreign_keys = ON")
+            # REPLACE conflict resolution only fires delete triggers with recursive triggers on.
+            conn.execute("PRAGMA recursive_triggers = ON")
+            if conn.execute("PRAGMA recursive_triggers").fetchone()[0] != 1:  # pragma: no cover
+                raise RuntimeError("SQLite refused to enable recursive_triggers")
+            if not self._memory:
+                conn.execute("PRAGMA journal_mode = WAL")
+                conn.execute("PRAGMA synchronous = NORMAL")
+        except BaseException:
+            conn.close()  # not registered yet, so close() would never reach it
+            raise
         with self._all_lock:
             self._all.append(conn)
         return conn

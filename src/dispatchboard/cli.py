@@ -129,7 +129,7 @@ def _shm_is_sqlite_index(shm: Path) -> bool:
     """``shm`` holds an initialized SQLite WAL index header: two identical 48-byte copies with
     SQLite's version, the initialized flag and a valid checksum. Leading magic bytes alone do
     not establish that; nothing less is taken as SQLite's own file next to the board."""
-    with shm.open("rb") as fh:
+    with shm.open("rb", buffering=0) as fh:  # unbuffered: see storage.sqlite._sidecars_belong
         head = fh.read(96)
     if len(head) < 96 or head[:48] != head[48:96] or head[12] != 1:
         return False
@@ -203,7 +203,13 @@ def _prepare_db(path: str, *, reset: bool) -> tuple[DbPlan, str | None]:
     problem = _reset_problem(path)
     if problem:
         return "fresh", problem
-    _remove_board_db(path)
+    try:
+        _remove_board_db(path)
+    except PermissionError as exc:  # Windows refuses to delete a file another process has open
+        return "fresh", (
+            f"{exc.filename or path} is in use (the board may be open in another process); stop"
+            " every process using the board and try again"
+        )
     return "fresh", None
 
 

@@ -167,14 +167,19 @@ def create_app(
     configure_logging(settings.log_level)
     owns_repo = repo is None
     repository: Repository = repo if repo is not None else SqliteRepository(settings.db_path)
-    service = DispatchService(
-        repository,
-        clock or SystemClock(),
-        expiry_policy=settings.expiry_policy,
-        default_ttl=settings.default_ttl,
-        min_ttl=settings.min_ttl,
-        max_ttl=settings.max_ttl,
-    )
+    try:
+        service = DispatchService(
+            repository,
+            clock or SystemClock(),
+            expiry_policy=settings.expiry_policy,
+            default_ttl=settings.default_ttl,
+            min_ttl=settings.min_ttl,
+            max_ttl=settings.max_ttl,
+        )
+    except BaseException:
+        if owns_repo:  # no lifespan will ever close it
+            repository.close()
+        raise
     expected_schema = len(load_migrations())
     stopping = threading.Event()
     metrics_lock = threading.Lock()

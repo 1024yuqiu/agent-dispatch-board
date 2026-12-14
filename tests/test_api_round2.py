@@ -8,6 +8,7 @@ import logging
 import threading
 import time
 from collections.abc import Iterator
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -431,3 +432,22 @@ def test_shutdown_waits_for_the_reaper_before_closing_the_database(
     with TestClient(app):
         assert started.wait(5)
     assert order == ["pass finished", "closed"]
+
+
+def test_an_app_that_cannot_be_created_closes_the_database_it_opened(
+    db_path: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """No lifespan will ever run for it, so create_app itself closes what it opened (Windows
+    refuses to delete a file that is still open)."""
+    closed: list[SqliteRepository] = []
+    real_close = SqliteRepository.close
+
+    def close(self: SqliteRepository) -> None:
+        closed.append(self)
+        real_close(self)
+
+    monkeypatch.setattr(SqliteRepository, "close", close)
+    with pytest.raises(ValueError, match="default_ttl"):
+        create_app(make_settings(db_path, default_ttl=10, max_ttl=5), start_background=False)
+    assert len(closed) == 1
+    Path(db_path).unlink()

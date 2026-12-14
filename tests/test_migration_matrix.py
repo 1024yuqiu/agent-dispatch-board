@@ -15,6 +15,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
+from typing import Any
 
 import pytest
 
@@ -172,8 +173,12 @@ def test_an_edited_migration_file_is_refused(
         return [(v, n, sql + "\n-- edited\n" if v == 2 else sql) for v, n, sql in original]
 
     monkeypatch.setattr(storage, "load_migrations", edited)
-    with pytest.raises(MigrationChecksumError, match="migration 2"):
-        SqliteRepository(path, migrate=False).migrate()
+    repo = SqliteRepository(path, migrate=False)
+    try:
+        with pytest.raises(MigrationChecksumError, match="migration 2"):
+            repo.migrate()
+    finally:
+        repo.close()
 
 
 def test_an_unknown_edit_of_the_bundled_0003_is_refused(
@@ -188,8 +193,68 @@ def test_an_unknown_edit_of_the_bundled_0003_is_refused(
         return [(v, n, sql + "\n-- edited\n" if v == 3 else sql) for v, n, sql in original]
 
     monkeypatch.setattr(storage, "load_migrations", edited)
-    with pytest.raises(MigrationChecksumError, match="migration 3"):
-        SqliteRepository(path, migrate=False).migrate()
+    repo = SqliteRepository(path, migrate=False)
+    try:
+        with pytest.raises(MigrationChecksumError, match="migration 3"):
+            repo.migrate()
+    finally:
+        repo.close()
+
+
+def test_a_board_refused_while_opening_is_not_left_open(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The refusal comes after the connection was made, and the caller never gets the object to
+    close it: the constructor closes it. Windows refuses to delete a file that is still open."""
+    path = tmp_path / "board.db"
+    SqliteRepository(path).close()
+    original = load_migrations()
+
+    def edited() -> list[tuple[int, str, str]]:
+        return [(v, n, sql + "\n-- edited\n" if v == 2 else sql) for v, n, sql in original]
+
+    monkeypatch.setattr(storage, "load_migrations", edited)
+    closed: list[SqliteRepository] = []
+    real_close = SqliteRepository.close
+
+    def close(self: SqliteRepository) -> None:
+        closed.append(self)
+        real_close(self)
+
+    monkeypatch.setattr(SqliteRepository, "close", close)
+    with pytest.raises(MigrationChecksumError, match="migration 2"):
+        SqliteRepository(path)
+    assert len(closed) == 1
+    path.unlink()  # the traceback still holds the object, but no longer an open file
+
+
+def test_a_connection_whose_setup_fails_is_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A connection is registered for close() only after its pragmas ran; one that fails
+    before that (e.g. switching to WAL while the board is locked) is closed right away."""
+    opened: list[sqlite3.Connection] = []
+    real_connect = sqlite3.connect
+
+    class Failing(sqlite3.Connection):
+        def execute(self, sql: str, *args: Any) -> sqlite3.Cursor:
+            if sql.startswith("PRAGMA journal_mode"):
+                raise sqlite3.OperationalError("database is locked")
+            return super().execute(sql, *args)
+
+    def connect(*args: Any, **kwargs: Any) -> sqlite3.Connection:
+        conn = real_connect(*args, factory=Failing, **kwargs)
+        opened.append(conn)
+        return conn
+
+    monkeypatch.setattr(storage.sqlite3, "connect", connect)
+    path = tmp_path / "board.db"
+    with pytest.raises(sqlite3.OperationalError, match="locked"):
+        SqliteRepository(path)
+    assert len(opened) == 1
+    with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+        opened[0].execute("SELECT 1")
+    path.unlink()
 
 
 def test_the_bundled_0003_is_the_original(tmp_path: Path) -> None:

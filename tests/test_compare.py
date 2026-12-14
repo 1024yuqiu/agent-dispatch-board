@@ -79,7 +79,10 @@ def test_cli_compare_prints_the_table() -> None:
 def test_the_unfenced_switch_is_not_reachable_from_the_board(db_path: str) -> None:
     app = create_app(Settings(db_path=db_path), start_background=False)
     service: DispatchService = app.state.service
-    assert type(service) is DispatchService
-    assert service._fencing_enabled is True
-    assert _UnfencedService._fencing_enabled is False
-    assert not any("fenc" in name for name in vars(Settings()))
+    try:
+        assert type(service) is DispatchService
+        assert service._fencing_enabled is True
+        assert _UnfencedService._fencing_enabled is False
+        assert not any("fenc" in name for name in vars(Settings()))
+    finally:
+        service.repo.close()  # the lifespan never ran, so the app did not close its database

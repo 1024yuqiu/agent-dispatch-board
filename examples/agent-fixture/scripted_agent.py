@@ -141,8 +141,10 @@ class Agent:
             await asyncio.sleep(WORK_SECONDS)  # "thinking"
             await self.tool("renew_lease", task_id=task_id, generation=generation, ttl_seconds=30)
             for _ in range(3):
-                Path(path).write_text(content, encoding="utf-8")
-                digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+                # the digest must cover the bytes on disk: text mode would write CRLF on Windows
+                data = content.encode("utf-8")
+                Path(path).write_bytes(data)
+                digest = hashlib.sha256(data).hexdigest()
                 await self.tool(
                     "submit_artifact",
                     task_id=task_id,

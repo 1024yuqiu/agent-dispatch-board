@@ -40,9 +40,18 @@ def _text_file(path: Path) -> Path:
 
 @pytest.fixture(autouse=True)
 def _no_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    """``uvicorn.run`` that starts the app and stops it at once, as a real server does when it
+    is stopped: the lifespan runs, so the app closes the database it opened. A stub that skips
+    the lifespan leaves the file open, and Windows refuses to delete an open file."""
     import uvicorn
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
 
-    monkeypatch.setattr(uvicorn, "run", lambda *a, **k: None)
+    def run(app: FastAPI, **_: object) -> None:
+        with TestClient(app):
+            pass
+
+    monkeypatch.setattr(uvicorn, "run", run)
 
 
 COMMANDS: list[list[str]] = [
@@ -281,6 +290,23 @@ def test_sidecars_that_do_not_belong_are_never_removed(tmp_path: Path) -> None:
     _survives(board, shm)
 
 
+def test_the_sidecars_of_a_board_being_written_can_be_inspected(tmp_path: Path) -> None:
+    """Another process may be writing to the board. On Windows SQLite then holds mandatory
+    byte-range locks inside the -shm file, so only the header bytes may be read."""
+    board = tmp_path / "board.db"
+    repo = SqliteRepository(board)
+    writer = sqlite3.connect(board, isolation_level=None)
+    try:
+        writer.execute("BEGIN IMMEDIATE")
+        assert inspect_database(board) == "board"
+        assert cli._shm_is_sqlite_index(Path(f"{board}-shm"))
+        SqliteRepository(board, migrate=False).close()  # what a second process does first
+    finally:
+        writer.execute("ROLLBACK")
+        writer.close()
+        repo.close()
+
+
 # -- R4: the reviewer's false positives, and resets need both markers -------------------------
 
 
@@ -354,6 +380,27 @@ def test_a_reset_refuses_a_shared_memory_file_it_cannot_attribute(
     assert cli.main(["seed", "--tasks", "3", "--reset", "--db", str(board)]) != 0
     assert (_digest(board), side.read_bytes()) == before
     assert "board.db-shm" in capsys.readouterr().err
+
+
+def test_a_reset_of_a_board_still_open_elsewhere_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Windows refuses to delete a file that another process has open: the reset says so
+    instead of crashing, and nothing is deleted."""
+    board = tmp_path.resolve() / "board.db"
+    SqliteRepository(board).close()
+    before = _digest(board)
+    real_unlink = Path.unlink
+
+    def unlink(self: Path, missing_ok: bool = False) -> None:
+        if self == board:
+            raise PermissionError(13, "The file is in use by another process", str(self))
+        real_unlink(self, missing_ok)
+
+    monkeypatch.setattr(Path, "unlink", unlink)
+    assert cli.main(["seed", "--tasks", "3", "--reset", "--db", str(board)]) != 0
+    assert "stop every process using the board" in capsys.readouterr().err
+    assert _digest(board) == before
 
 
 def test_a_reset_through_a_linked_directory_is_refused(tmp_path: Path) -> None:
